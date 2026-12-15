@@ -1,0 +1,14 @@
+{
+  "name": "JWCCommandSpawn.net",
+  "description": "Launch commands and interact with their streams through JWCCommandSpawn.",
+  "include": [
+    "JWCEssentials.net"
+  ],
+  "myReferences": [
+    "JWCCommandSpawn.net"
+  ],
+  "native": {
+    "Linux": { "lib": ["libJWCCommandSpawn.so"] },
+    "Windows": { "lib": ["JWCCommandSpawn.dll"] }
+  }
+}

@@ -1,9 +1,27 @@
 JWCCommandSpawn
 ===============
 
+[Upgrade notice · Native requirements](NOTICE.20261215.NativeRequirements.md) — Rebuild the managed tools before querying updated manifests.
+
 **JWCCommandSpawn** is a hybrid native/.NET command spawning library for the NewAge-family workspace. It provides a C++17 shared library for launching and interacting with external commands and exposes a managed .NET wrapper for higher-level use from modern .NET applications.
 
 The project is intended to work alongside [JWCEssentials](https://github.com/johnwaynecornell/JWCEssentials), which supplies shared native and managed utility types used throughout the NewAge environment.
+
+Managed consumers
+-----------------
+
+The `JWCCommandSpawn.net` offering includes JWCEssentials.net. Both native
+libraries stage in the lib lane on Linux and Windows. Choose the same
+framework as your consumer when multiple framework catalogs are present.
+
+```bash
+newage_csproj natives JWCCommandSpawn.net --source --all-platforms
+newage_csproj apply MyApp.csproj JWCCommandSpawn.net --dry-run
+newage_csproj check JWCCommandSpawn.net --framework net10.0
+newage_csproj inspect Project/JWCCommandSpawn.net/TestCommandSpawn/bin/Debug/net10.0 --recursive
+```
+
+Apply configures managed references only. Verify loader setup separately.
 
 Project Overview
 ----------------
