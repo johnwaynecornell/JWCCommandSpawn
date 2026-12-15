@@ -1,9 +1,52 @@
 JWCCommandSpawn
 ===============
 
+> **Coordinated review · feature/csproj-native-requirements**
+> Use this branch in JWCEssentials, CrystalCatalystLibrary and JWCCommandSpawn.
+> Keep NewLib on main. Older readers reject `native` anywhere in a selected catalog.
+> From an initialized Bash context with clean checkouts, sync the participating
+> repositories and rebuild the managed tools before querying manifests.
+>
+> ```bash
+> (
+>   set -e
+>   cd "$NewAge"
+>   branch=feature/csproj-native-requirements
+>   for repo in JWCEssentials CrystalCatalystLibrary JWCCommandSpawn; do
+>     test -d "$repo" || continue
+>     git -C "$repo" fetch origin "$branch"
+>     git -C "$repo" switch "$branch" || git -C "$repo" switch -c "$branch" FETCH_HEAD
+>     git -C "$repo" merge --ff-only FETCH_HEAD
+>   done
+>   newage_all_build_managed.sh Debug
+> )
+> ```
+>
+> This assumes current configuration and native builds. For new checkouts,
+> register them, run `newage_all_configure.sh` and use
+> `newage_all_build_coordinated.sh Debug` instead of the managed-only build.
+> Build JWCEssentials first, then Crystal and JWCCommandSpawn in either order.
+> Build NewLib after Crystal.
+
 **JWCCommandSpawn** is a hybrid native/.NET command spawning library for the NewAge-family workspace. It provides a C++17 shared library for launching and interacting with external commands and exposes a managed .NET wrapper for higher-level use from modern .NET applications.
 
 The project is intended to work alongside [JWCEssentials](https://github.com/johnwaynecornell/JWCEssentials), which supplies shared native and managed utility types used throughout the NewAge environment.
+
+Managed consumers
+-----------------
+
+The `JWCCommandSpawn.net` offering includes JWCEssentials.net. Both native
+libraries stage in the lib lane on Linux and Windows. Choose the same
+framework as your consumer when multiple framework catalogs are present.
+
+```bash
+newage_csproj natives JWCCommandSpawn.net --source --all-platforms
+newage_csproj apply MyApp.csproj JWCCommandSpawn.net --dry-run
+newage_csproj check JWCCommandSpawn.net --framework net10.0
+newage_csproj inspect Project/JWCCommandSpawn.net/TestCommandSpawn/bin/Debug/net10.0 --recursive
+```
+
+Apply configures managed references only. Verify loader setup separately.
 
 Project Overview
 ----------------
